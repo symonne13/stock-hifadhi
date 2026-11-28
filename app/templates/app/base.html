@@ -111,34 +111,44 @@
     </main>
 
     <!--footer-->
-    <footer class="bg-brand-darker text-gray-300 mt-12">
-        <div class="max-w-6xl mx-auto px-4 py-8 grid gap-6 md:grid-cols-3">
-            <div>
-                <div class="flex items-center gap-2 mb-2">
-                    <img src="{% static 'images/logo.svg'%}" alt="" class="h-8 w-8">
-                    <span class="text-lg font-bold text-white">Stock<span class="text-amber">Hifadhi</span></span>
-                </div>
-                <p class="text-sm">Keep your stock safe. Know your profit.</p>
+<footer class="bg-brand-darker text-gray-300 mt-12">
+
+    <!-- Top part: 3 columns -->
+    <div class="max-w-6xl mx-auto px-4 py-8 grid gap-6 md:grid-cols-3">
+        <div>
+            <div class="flex items-center gap-2 mb-2">
+                <img src="{% static 'images/logo.svg' %}" alt="" class="h-8 w-8">
+                <span class="text-lg font-bold text-white">Stock <span class="text-amber">Hifadhi</span></span>
             </div>
-            <div>
-                <h3 class="text-white font-semibold mb-2">Quick links</h3>
-                <ul class=space-y-1 text-sm>
-                    <li><a href="{% url 'home'%}" class="hover:text-amber">Home</a></li>
-                    <li><a href="{% url 'home'%}#features" class="hover:text-amber">Features</a></li>
-                    <li><a href="{% url 'home'%}#how-it-works" class="hover:text-amber">How it works</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="text-white font-semibold mb-2">Contact</h3>
-                <p class="text-sm">Kericho, Kenya</p>
-                <p class="text-sm">stockhifadhi@gmail.com</p>
-                <p class="text-sm">+254 25 560 621</p>
-            </div>
-            <div class="border-t border-white/10 text-center text-xs py-4">
-                &copy; 2026 Stock Hifadhi.
-            </div>
+            <p class="text-sm">Keep your stock safe. Know your profit.</p>
         </div>
-    </footer>
+
+        <div>
+            <h3 class="text-white font-semibold mb-2">Quick links</h3>
+            <ul class="space-y-1 text-sm">
+                <li><a href="{% url 'home' %}" class="hover:text-amber">Home</a></li>
+                <li><a href="{% url 'home' %}#features" class="hover:text-amber">Features</a></li>
+                <li><a href="{% url 'home' %}#how-it-works" class="hover:text-amber">How it works</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="text-white font-semibold mb-2">Contact</h3>
+            <p class="text-sm">Kericho, Kenya</p>
+            <p class="text-sm">stockhifadhi@gmail.com</p>
+            <p class="text-sm">+254 25 560 621</p>
+        </div>
+    </div>
+
+    <!-- Bottom bar: full width, copyright left, credit right -->
+    <div class="border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-1 text-xs">
+            <p>&copy; 2026 Stock Hifadhi. All rights reserved.</p>
+            <p>Built by Ruth Simon</p>
+        </div>
+    </div>
+
+</footer>
 
     <script>
         const btn=document.getElementId('menu-btn');
