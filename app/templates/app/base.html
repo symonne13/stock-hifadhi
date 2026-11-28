@@ -1,6 +1,6 @@
 {%load static%}
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth scroll-pt-20">
 <head>
     <meta charset="UTF-8">
     <meta name="viewpoint" content="width=device-width, initial-scale=1.0">
@@ -33,5 +33,38 @@
             },
         }
     </script>
+
+    <style>
+        .js .reveal{
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .js .reveal.is-visible{
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal[data-delay="1"] {transition-delay: 0.1s;}
+        .reveal[data-delay="2"] {transition-delay: 0.2s;}
+        .reveal[data-delay="3"] {transition-delay: 0.3s;}
+
+        @media (prefers-reduced-motion: reduce) {
+            .js .reveal{
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+
+    {%block extra_head%}{%endblock%}
 </head>
+
+<body class="bg-cream text-ink min-h-screen flex flex-col">
+
+    <!--navbar-->
+    <header class="bg-brand text-white shadow-md sticky top-0 z-50">
+        
+
+</body>
 </html>
