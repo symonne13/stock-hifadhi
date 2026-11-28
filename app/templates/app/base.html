@@ -12,6 +12,26 @@
     <link rel="icon" href="{% static 'images/favicon.ico'%}" sizes="any">
     <link rel="icon" href="{% static 'images/logo.svg'%}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
-     
+
+    <!--tailwind-->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config={
+            theme:{
+                extend:{
+                    colors:{
+                        brand:{DEFAULT: '#0F6B6B', dark: '#0A4F4F', darker: '#052B2B', light: '#158585'},
+                        amber:{DEFAULT: '#E8A317', dark: '#C08512'},
+                        cream: '#FAF7F0',
+                        ink: '#1F2937',
+                    },
+                    fontFamily:{
+                        sans: ['"Times New Roman"', 'Times', 'serif'],
+                        serif: ['"Times New Roman"', 'Times', 'serif'],
+                    },
+                },
+            },
+        }
+    </script>
 </head>
 </html>
