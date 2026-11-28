@@ -64,11 +64,20 @@
 
     <!--navbar-->
     <header class="bg-brand text-white shadow-md sticky top-0 z-50">
-        <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <nav class="max-w-6xl mx-auto px-5 py-5 flex items-center justify-between">
             <a href="{% url 'home'%}" class="flex items-center gap-2">
                 <img src="{% static 'images/logo.svg'%}" alt="stock hifadhi logo" class="h-9 w-9">
                 <span class="text-xl font-bold">Stock <span class="text-amber">Hifadhi</span> </span>
             </a>
+
+            <!--desktop links-->
+            <ul class="hidden md:flex items-center gap-6">
+                <li><a href="/" class="hover:text-amber">Home</a></li>
+                <li><a href="{% url 'home'%}#features" class="hover:text-amber">Features</a></li>
+                <li><a href="{% url 'home'%}#how-it-works" class="hover:text-amber">How it works</a></li>
+                <li><a href="#" class="hover:text-amber">Login</a></li>
+                <li><a href="#" class="bg-amber text-brand-dark font-semibolg px-4 py-2 rounded hover:bg-amber-dark hover:text-white transition">Get Started</a></li>
+            </ul>
         </nav>
 
 
