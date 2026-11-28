@@ -84,7 +84,7 @@
         </nav>
 
         <!--mobile menu-->
-        <ul id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2 bg-brand-dark">
+        <ul id="mobile-menu" class="hidden md:hidden px-5 pb-4 space-y-2 bg-brand-dark">
             <li><a href="{% url 'home'%}" class="block py-2">Home</a></li>
             <li><a href="{% url 'home'%}#features" class="block py-2">Features</a></li>
             <li><a href="{% url 'home'%}#how-it-works" class="lock py-2">How it works</a></li>
@@ -92,6 +92,26 @@
             <li><a href="#" class="block py-2 text-amer font-semibold">Get Started</a></li>
         </ul>
     </header>
+
+    <!--django messages(success,errorr)-->
+    {%if messages%}
+    <div class="max-w-6xl mx-auto px-4 mt-4 w-full">
+        {%for message in messages%}
+        <div class="rounded border-l-4 border-amber bg-white px-4 py-3 shadow mb-2">{{message}}</div>
+        {%endfor%}
+    </div>
+    {%endif%}
+
+    <!--full hero-->
+    {%block hero%} {%endblock%}
+
+    <!--page content-->
+    <main class="flex-1">
+        {%block content%} {%endblock%}
+    </main>
+
+    <!--footer-->
+    <footer class="bg-brand"
 
 </body>
 </html>
