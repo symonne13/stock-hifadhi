@@ -140,5 +140,15 @@
         </div>
     </footer>
 
+    <script>
+        const btn=document.getElementId('menu-btn');
+        const menu=document.getElementId('mobile-menu');
+        btn.addEventListener('click', () => {
+            const open=menu.classList.toggle('hiden')===false;
+            btn.setAttribute('aria-expanded', open);
+        });
+    </script>
+    {%block extra_js%} {%endblock%}
+
 </body>
 </html>
