@@ -3,29 +3,38 @@
 
 {%block title%}stock hifadhi|keep your safe. know your profit.{%endblock%}
 
-{%block hero%}
-<!--hero-->
-<section class="relative bg-brand-darker text-white bg-cover bg-center" style="background-image: url('{% static 'images/hero-bg.jpg'%}');">
-    <div class="max-w-6xl mx-auto px-4 py-20 md:py-28 text-center">
-        <p class="inline-block bg-white/10 text-amber text-sm font-semibold px-4 py-1 rounded-full mb-5">
-            Built for small shop owners
-        </p>
-        <h1 class="text-4xl md:text-6xl font-bold leading-tight">
-            Keep your stock safe.<br><span class="text-amber">Know your profit.</span>
-        </h1>
-        <p class="mt-6 text-lg md:text-xl text-gray-200 max-w-2xl mx-auto">
-            Stock Hifadhi helps you track what you have,  what you sell, and who owes you, 
-            all from your phone, in one simple place.
-        </p>
-        <div class="mt-8 flex flex-col sn:flex-row gap-4 justify-center">
-            <a href="#" class="bg-amber text-brand-dark font-semibold px-8 py-3 rounded hover:bg-amber-dark hover:text-white transition">
-                Get Started Free
-            </a>
-            <a href="#how-it-works" class="border border-white/60 px-8 py-3 rounded hover:bg-white hover:text-brand-dark transition">
-                See how it works
-            </a>
-        </div>
+{% block hero %}
+<!-- HERO -->
+<section class="relative min-h-[95vh] flex items-center overflow-hidden text-white">
+
+  <!-- Layer 1: the photo, slightly blurred -->
+  <div class="absolute inset-0 bg-cover bg-center"
+       style="background-image: url('{% static 'images/hero.jpg' %}');"></div>
+
+  <!-- Layer 2: teal overlay so the text is readable -->
+  <div class="absolute inset-0 bg-gradient-to-b from-brand-darker/60 via-brand-darker/40 to-brand-darker/70"></div>
+
+  <!-- Layer 3: the content -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-4 py-20 text-center">
+    <p class="inline-block bg-white/15 backdrop-blur text-amber text-sm font-semibold px-4 py-1 rounded-full mb-5">
+      Built for small shop owners
+    </p>
+    <h1 class="text-4xl md:text-6xl font-bold leading-tight drop-shadow-lg">
+      Keep your stock safe.<br>
+      <span class="text-amber">Know your profit.</span>
+    </h1>
+    <p class="mt-6 text-lg md:text-xl text-gray-100 max-w-2xl mx-auto drop-shadow">
+      Stock Hifadhi helps you track what you have, what you sell, and who owes you,
+      all from your phone, in one simple place.
+    </p>
+    <div class="mt-8 flex flex-row items-center justify-center gap-3">
+      <a href="#" class="whitespace-nowrap bg-amber text-brand-dark font-semibold text-sm px-5 py-2 rounded-full hover:bg-amber-dark hover:text-white transition">
+        Get Started Free
+      </a>
+      <a href="#how-it-works" class="whitespace-nowrap border border-white/70 text-sm px-5 py-2 rounded-full hover:bg-white hover:text-brand-dark transition">
+        See how it works
+      </a>
     </div>
+  </div>
 </section>
-
-
+{% endblock %}
