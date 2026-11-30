@@ -42,11 +42,21 @@
                              class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
                     </div>
                     <div>
-                         <label for="phone" class="block text-sm font-semibold m-1">Phone</label>
+                         <label for="phone" class="block text-sm font-semibold mb-1">Phone</label>
                          <input type="text" id="phone" name="phone" required placeholder="07XX XXX XXX"
                              class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
                     </div>
                 </div>
+                <div>
+                     <label for="password" class="block text-sm font-semibold mb-1">Password</label>
+                     <div class="relative">
+                         <input type="password" id="password" name="password" required minlength="8" placeholder="Atleast 8 characters"
+                             class="w-full border border-gray-300 rounded px-3 py-2 pr-16 focus:ring-2 focus focus:ring-brand">
+                         <button type="button" data-toggle="password"
+                              class="absolute inset-y-0 right-0 px-3 text-brand font-semibold">Show</button>
+                     </div>
+                </div>
+                
              </form>
         </div>
     </div>
