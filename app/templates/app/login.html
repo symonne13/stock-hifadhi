@@ -48,3 +48,17 @@
 </section>
 
 {%endblock%}
+
+{%block extra_js%}
+<script>
+     document.querySelectorAll('[data-toggle]').forEach((btn)=>{
+          btn.addEventListener('click', () =>{
+             const input=document.getElementById(btn.dataset.toggle);
+             const showing=input.type==='text';
+             input.type=showing? 'password': 'text';
+             btn.textContent=showing? 'show' :'Hide';
+        });
+     });
+</script>
+
+{%endblock%}
