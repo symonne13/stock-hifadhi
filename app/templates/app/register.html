@@ -26,7 +26,19 @@
              <form method="post" action="" class="mt-6 space-y-4">
                 {%csrf_token%}
                 <div>
-                    <label for="username" class="block text-sm font-semibold mb-1">Phone number or email</label>
+                     <label for="username" class="block text-sm font-semibold mb-1">Phone number or email</label>
+                     <input type="text" id="full_name" name="full_name" required placeholder="e.g. Ruth Simon"
+                           class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
+                </div>
+                <div>
+                     <label for="shopname" class="block text-sm font-semibold m-1">Shop name</label>
+                     <input type="text" id="shop_name" name"full_name" required placeholder="e.g. Ruth's General Store"
+                           class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="email"
+                    </div>
                 </div>
              </form>
         </div>
