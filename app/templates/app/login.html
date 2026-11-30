@@ -14,7 +14,12 @@
         </div>
 
         <form method="post" action="" class="mt-6 space-y-4">
-            
+            {%csrf_token%}
+            <div>
+                 <label for="username" class="block text-sm font-semibold mb-1">Phone number or email</label>
+                 <input type="text" id="username" name="username" required
+                     class="w-full border border-gray-300 rounded px-3 py-2 pr-16 focus:outline-none focus:ring-2 focus:ring-brand">
+            </div>
         </form>
     </div>
 </section>
