@@ -1,132 +1,391 @@
-{%extends 'app/base.html'%}
-{%load static%}
 
-{%block title%}stock hifadhi|keep your safe. know your profit.{%endblock%}
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}Stock Hifadhi | Keep Your Stock Safe. Know Your Profit.{% endblock %}
 
 {% block hero %}
-<!-- HERO -->
-<section class="relative min-h-[95vh] flex items-center overflow-hidden text-white">
 
-  <!-- Layer 1: the photo, slightly blurred -->
-  <div class="absolute inset-0 bg-cover bg-center"
-       style="background-image: url('{% static 'images/hero.jpg' %}');"></div>
+<!-- ================= HERO SECTION ================= -->
 
-  <!-- Layer 2: teal overlay so the text is readable -->
-  <div class="absolute inset-0 bg-gradient-to-b from-brand-darker/60 via-brand-darker/40 to-brand-darker/70"></div>
+<section class="relative min-h-[85vh] flex items-center overflow-hidden text-white">
 
-  <!-- Layer 3: the content -->
-  <div class="relative z-10 w-full max-w-6xl mx-auto px-4 py-20 text-center">
-    <p class="inline-block bg-white/15 backdrop-blur text-amber text-sm font-semibold px-4 py-1 rounded-full mb-5">
-      Built for small shop owners
-    </p>
-    <h1 class="text-4xl md:text-6xl font-bold leading-tight drop-shadow-lg">
-      Keep your stock safe.<br>
-      <span class="text-amber">Know your profit.</span>
-    </h1>
-    <p class="mt-6 text-lg md:text-xl text-gray-100 max-w-2xl mx-auto drop-shadow">
-      Stock Hifadhi helps you track what you have, what you sell, and who owes you,
-      all from your phone, in one simple place.
-    </p>
-    <div class="mt-8 flex flex-row items-center justify-center gap-3">
-      <a href="{%url 'register'%}" class="whitespace-nowrap bg-amber text-brand-dark font-semibold text-sm px-5 py-2 rounded-full hover:bg-amber-dark hover:text-white transition">
-        Get Started
-      </a>
-      <a href="#how-it-works" class="whitespace-nowrap border border-white/70 text-sm px-5 py-2 rounded-full hover:bg-white hover:text-brand-dark transition">
-        See how it works
-      </a>
+    <!-- Background image -->
+    <div
+        class="absolute inset-0 bg-cover bg-center scale-105"
+        style="background-image: url('{% static 'images/hero.jpg' %}');">
     </div>
-  </div>
+
+    <!-- Dark teal overlay -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#073F40]/95 via-[#073F40]/80 to-[#073F40]/55"></div>
+
+    <!-- Hero content -->
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-5 lg:px-8 py-24">
+
+        <div class="max-w-3xl mx-auto text-center reveal">
+
+            <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-sm text-[#F5BB42] text-sm font-semibold px-5 py-2 rounded-full mb-7">
+                <span class="w-2 h-2 bg-[#E8A317] rounded-full"></span>
+                Built for small business owners
+            </span>
+
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold leading-tight tracking-tight">
+                Keep your stock safe.
+                <span class="block text-[#F5BB42]">
+                    Know your profit.
+                </span>
+            </h1>
+
+            <p class="mt-7 text-base sm:text-lg md:text-xl text-gray-100 leading-8 max-w-2xl mx-auto">
+                Stock Hifadhi helps you track what you have, what you sell,
+                and who owes you, all from your phone in one simple place.
+            </p>
+
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+
+                <a
+                    href="{% url 'register' %}"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#E8A317] text-[#073F40] font-bold text-base px-9 py-4 rounded-lg shadow-lg hover:bg-[#F5BB42] hover:-translate-y-1 transition duration-300">
+                    Get Started
+                    <span aria-hidden="true">→</span>
+                </a>
+
+                <a
+                    href="#how-it-works"
+                    class="w-full sm:w-auto inline-flex items-center justify-center border border-white/70 text-white font-semibold px-9 py-4 rounded-lg hover:bg-white hover:text-[#073F40] transition duration-300">
+                    See how it works
+                </a>
+
+            </div>
+
+            <p class="mt-7 text-sm text-white/70">
+                Simple inventory management for everyday businesses.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Bottom decorative edge -->
+    <div class="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-r from-[#0F6B6B] via-[#E8A317] to-[#0F6B6B]"></div>
+
 </section>
+
 {% endblock %}
 
-{%block content%}
 
-<!--problem strip -->
-<section class="max-w-6xl mx-auto px-4 py-14 text-center reveal">
-    <h2 class="text-2xl md:text-3xl font-bold text-brand">Still using a notebook for your shop?</h2>
-    <p class="mt-4 text-lg max-w-3-xl mx-auto">
+{% block content %}
+
+<!-- ================= PROBLEM SECTION ================= -->
+
+<section class="max-w-7xl mx-auto px-5 lg:px-8 py-20 text-center reveal">
+
+    <span class="text-[#C08512] uppercase tracking-[0.2em] text-xs font-bold">
+        A better way to manage your shop
+    </span>
+
+    <h2 class="mt-4 text-3xl md:text-4xl font-bold text-[#0A4F4F]">
+        Still using a notebook for your shop?
+    </h2>
+
+    <p class="mt-5 text-gray-600 text-base md:text-lg leading-8 max-w-3xl mx-auto">
         Stock runs out without warning. Customers forget what they owe.
         At the end of the day, you are not sure if you made a profit.
-        Stock Hifadhi fixes all three.
+        Stock Hifadhi brings everything together so you can manage your
+        business with more confidence.
     </p>
+
+    <div class="mt-10 grid sm:grid-cols-3 gap-5 text-left">
+
+        <div class="bg-[#FAF7F0] border border-[#E8A317]/20 rounded-xl p-6">
+            <div class="w-11 h-11 rounded-lg bg-[#E8A317]/20 flex items-center justify-center text-[#0A4F4F] text-2xl mb-4">
+                !
+            </div>
+            <h3 class="font-bold text-[#0A4F4F] text-lg">
+                Missing stock
+            </h3>
+            <p class="mt-2 text-sm text-gray-600 leading-6">
+                Know what is available and what needs restocking.
+            </p>
+        </div>
+
+        <div class="bg-[#FAF7F0] border border-[#0F6B6B]/15 rounded-xl p-6">
+            <div class="w-11 h-11 rounded-lg bg-[#0F6B6B]/10 flex items-center justify-center text-[#0F6B6B] text-2xl mb-4">
+                ✓
+            </div>
+            <h3 class="font-bold text-[#0A4F4F] text-lg">
+                Unrecorded credit
+            </h3>
+            <p class="mt-2 text-sm text-gray-600 leading-6">
+                Keep a clear record of customer debts and payments.
+            </p>
+        </div>
+
+        <div class="bg-[#FAF7F0] border border-[#E8A317]/20 rounded-xl p-6">
+            <div class="w-11 h-11 rounded-lg bg-[#E8A317]/20 flex items-center justify-center text-[#0A4F4F] text-2xl mb-4">
+                ↗
+            </div>
+            <h3 class="font-bold text-[#0A4F4F] text-lg">
+                Unclear profits
+            </h3>
+            <p class="mt-2 text-sm text-gray-600 leading-6">
+                Understand your sales and product profitability.
+            </p>
+        </div>
+
+    </div>
+
 </section>
 
-<!--features-->
-<section id="features" class="bg-white py-16">
-    <div class="max-w-6xl mx-auto px-4">
-        <div class="text-center mb-10 reveal">
-            <h2 class="text-3xl font-bold text-brand">Everything your shop needs</h2>
-            <p class="mt-2 text-gray-600">Simple tools, made for the way small shops really work.</p>
+
+<!-- ================= FEATURES SECTION ================= -->
+
+<section id="features" class="bg-white py-20 scroll-mt-24">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="text-center mb-14 reveal">
+
+            <span class="text-[#C08512] uppercase tracking-[0.2em] text-xs font-bold">
+                Powerful yet simple
+            </span>
+
+            <h2 class="mt-3 text-3xl md:text-4xl font-bold text-[#0A4F4F]">
+                Everything your shop needs
+            </h2>
+
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                Simple tools, made for the way small shops really work.
+                Manage your daily business activities in one place.
+            </p>
+
         </div>
+
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <div class="reveal bg-cream p-6 rounded-lg shadow-sm" data-delay="2">
-                <div class="text-3xl mbb-3"></div>
-                <h3 class="text-xl font-semibold text-brand">Stock tracking</h3>
-                <p class="mt-2 text-gray-700">See exactly what you have in stock, and update it each time you sell or receive goods.</p>
-             </div>
-             <div class="reveal bg-cream p-6 rounded-lg shadow-sm" data-delay="2">
-                 <div class="text-3xl mb-3"></div>
-                 <h3 class="text-xl font-semibold text-brand">Low-stock alerts</h3>
-                 <p class="mt-2 text-gray-700">Get warned before an item runs out, so you never lose a sale.</p>
-             </div>
-             <div class="reveal bg-cream p-6 rounded-lg shadow-sm" data-delay="3">
-                 <div class="text-3xl mb-3"></div>
-                 <h3 class="text-xl font-semibold text-brand">Profit per product</h3>
-                 <p class="mt-2 text-gray-700">Enter the buying and selling price, and see which items really make you money.</p>
-             </div>
-             <div class="reveal bg-cream p-6 rounded-lg shadow-sm" data-delay="1">
-                 <div class="text-3xl mb-3"></div>
-                 <h3 class="text-xl font-semibold text-brand">Customer credit book</h3>
-                 <p class="mt-2 text-gray-700">Keep track of who bought on credit, how much they owe and when they paid.</p>
-             </div>
-             <div class="reveal bg-cream p-6 rounded-lg shadow-sm" data-delay="2">
-                 <div class="text-3xl mb-3"></div>
-                 <h3 class="text-xl font-semibold text-brand">M-pesa payments</h3>
-                 <p class="mt-2 text-gray-700">Record sales by M-pesa alongside cash, so your daily totals always match.</p>
-             </div>
-             <div class="reveal bg-cream p-6 rounded-lg shadow-sm" data-delay="3">
-                 <div class="text-3xl mb-3"></div>
-                 <h3 class="text-xl font-semibold text-brand">Daily report</h3>
-                 <p class="mt-2 text-gray-700">Close the day with one clear summary of sales, profit and what to restock.</p>
-             </div>
+
+            <!-- Feature 1 -->
+            <div class="reveal group bg-[#FAF7F0] p-7 rounded-xl border border-transparent hover:border-[#0F6B6B]/30 hover:shadow-lg transition duration-300" data-delay="1">
+
+                <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-[#0F6B6B]/10 text-[#0F6B6B] text-3xl mb-5 group-hover:bg-[#0F6B6B] group-hover:text-white transition">
+                    ▦
+                </div>
+
+                <h3 class="text-xl font-bold text-[#0A4F4F]">
+                    Stock tracking
+                </h3>
+
+                <p class="mt-3 text-gray-600 leading-7">
+                    See exactly what you have in stock and update it each time you sell or receive goods.
+                </p>
+
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="reveal group bg-[#FAF7F0] p-7 rounded-xl border border-transparent hover:border-[#0F6B6B]/30 hover:shadow-lg transition duration-300" data-delay="2">
+
+                <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-[#E8A317]/15 text-[#C08512] text-3xl mb-5 group-hover:bg-[#E8A317] group-hover:text-white transition">
+                    !
+                </div>
+
+                <h3 class="text-xl font-bold text-[#0A4F4F]">
+                    Low-stock alerts
+                </h3>
+
+                <p class="mt-3 text-gray-600 leading-7">
+                    Get warned before an item runs out, so you can restock in time and avoid losing sales.
+                </p>
+
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="reveal group bg-[#FAF7F0] p-7 rounded-xl border border-transparent hover:border-[#0F6B6B]/30 hover:shadow-lg transition duration-300" data-delay="3">
+
+                <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-[#0F6B6B]/10 text-[#0F6B6B] text-3xl mb-5 group-hover:bg-[#0F6B6B] group-hover:text-white transition">
+                    ↗
+                </div>
+
+                <h3 class="text-xl font-bold text-[#0A4F4F]">
+                    Profit per product
+                </h3>
+
+                <p class="mt-3 text-gray-600 leading-7">
+                    Enter buying and selling prices to understand which products make your business money.
+                </p>
+
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="reveal group bg-[#FAF7F0] p-7 rounded-xl border border-transparent hover:border-[#0F6B6B]/30 hover:shadow-lg transition duration-300" data-delay="1">
+
+                <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-[#E8A317]/15 text-[#C08512] text-3xl mb-5 group-hover:bg-[#E8A317] group-hover:text-white transition">
+                    ♧
+                </div>
+
+                <h3 class="text-xl font-bold text-[#0A4F4F]">
+                    Customer credit book
+                </h3>
+
+                <p class="mt-3 text-gray-600 leading-7">
+                    Keep track of customers who buy on credit, how much they owe and when they pay.
+                </p>
+
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="reveal group bg-[#FAF7F0] p-7 rounded-xl border border-transparent hover:border-[#0F6B6B]/30 hover:shadow-lg transition duration-300" data-delay="2">
+
+                <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-[#0F6B6B]/10 text-[#0F6B6B] text-3xl mb-5 group-hover:bg-[#0F6B6B] group-hover:text-white transition">
+                    K
+                </div>
+
+                <h3 class="text-xl font-bold text-[#0A4F4F]">
+                    M-Pesa payments
+                </h3>
+
+                <p class="mt-3 text-gray-600 leading-7">
+                    Record sales paid through M-Pesa alongside cash to keep your daily totals organised.
+                </p>
+
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="reveal group bg-[#FAF7F0] p-7 rounded-xl border border-transparent hover:border-[#0F6B6B]/30 hover:shadow-lg transition duration-300" data-delay="3">
+
+                <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-[#E8A317]/15 text-[#C08512] text-3xl mb-5 group-hover:bg-[#E8A317] group-hover:text-white transition">
+                    ▤
+                </div>
+
+                <h3 class="text-xl font-bold text-[#0A4F4F]">
+                    Daily reports
+                </h3>
+
+                <p class="mt-3 text-gray-600 leading-7">
+                    Get a clear summary of your sales, profits and stock activities at the end of the day.
+                </p>
+
+            </div>
+
         </div>
+
     </div>
+
 </section>
 
-<!--how it works-->
-<section  id="how-it-works" class="max-w-6xl mx-auto px-4 py-16">
-    <div class="text-center mb-10 reveal">
-        <h2 class="text-3xl font-bold text-brand">How it works</h2>
-        <p class="mt-2 text-gray-600">Up and running in three simple steps.</p>
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section id="how-it-works" class="max-w-7xl mx-auto px-5 lg:px-8 py-20 scroll-mt-24">
+
+    <div class="text-center mb-14 reveal">
+
+        <span class="text-[#C08512] uppercase tracking-[0.2em] text-xs font-bold">
+            Getting started
+        </span>
+
+        <h2 class="mt-3 text-3xl md:text-4xl font-bold text-[#0A4F4F]">
+            How it works
+        </h2>
+
+        <p class="mt-4 text-gray-600">
+            Up and running in three simple steps.
+        </p>
+
     </div>
-    <div class="grid gap-8 md:grid-cols-3">
-        <div class="reveal text-center" data delay="1">
-            <div class="mx-auto h-14 w-14 rounded-full bg-brand text-amber text-2xl font-bold flex items-center justify-center">1</div>
-            <h3 class="mt-4 text-xl font-semibold text-brand">Add your products</h3>
-            <p class="mt-2 text-gray-700">Enter the items you sell with their prices and how many you have.</p>
+
+    <div class="grid gap-10 md:grid-cols-3">
+
+        <!-- Step 1 -->
+        <div class="reveal text-center" data-delay="1">
+
+            <div class="mx-auto h-20 w-20 rounded-2xl bg-[#0F6B6B] text-[#F5BB42] text-3xl font-bold flex items-center justify-center shadow-lg">
+                01
+            </div>
+
+            <h3 class="mt-6 text-xl font-bold text-[#0A4F4F]">
+                Add your products
+            </h3>
+
+            <p class="mt-3 text-gray-600 leading-7 max-w-sm mx-auto">
+                Enter the products you sell, their buying and selling prices, and available quantities.
+            </p>
+
         </div>
+
+        <!-- Step 2 -->
         <div class="reveal text-center" data-delay="2">
-             <div class="mx-auto h-14 w-14 rounded-full bg-brand text-amber text-2xl font-bold flex items-center justify-center">2</div>
-             <h3 class="mt-4 text-xl font-semibold text-brand">Record your sales</h3>
-             <p class="mt-2 text-gray-700">Tap what you sold. Stock goes down and profit is worked out automatically.</p>
+
+            <div class="mx-auto h-20 w-20 rounded-2xl bg-[#0F6B6B] text-[#F5BB42] text-3xl font-bold flex items-center justify-center shadow-lg">
+                02
+            </div>
+
+            <h3 class="mt-6 text-xl font-bold text-[#0A4F4F]">
+                Record your sales
+            </h3>
+
+            <p class="mt-3 text-gray-600 leading-7 max-w-sm mx-auto">
+                Record the products you sell and keep your stock and sales information updated.
+            </p>
+
         </div>
+
+        <!-- Step 3 -->
         <div class="reveal text-center" data-delay="3">
-             <div class="mx-auto h-14 w-14 rounded-full bg-brand text-amber text-2xl font-bold flex items-center justify-center">3</div>
-             <h3 class="mt-4 text-xl font-semibold text-brand">See your profit</h3>
-             <p class="mt-2 text-gray-700">Check your dashboard to know what is selling, what is low and who owes you.</p>
+
+            <div class="mx-auto h-20 w-20 rounded-2xl bg-[#0F6B6B] text-[#F5BB42] text-3xl font-bold flex items-center justify-center shadow-lg">
+                03
+            </div>
+
+            <h3 class="mt-6 text-xl font-bold text-[#0A4F4F]">
+                Understand your business
+            </h3>
+
+            <p class="mt-3 text-gray-600 leading-7 max-w-sm mx-auto">
+                Review your dashboard to understand sales, profits, stock levels and customer credit.
+            </p>
+
         </div>
+
     </div>
+
 </section>
 
-<!--cta-->
-<section class="max-w-6xl mx-auto px-4 pb-4">
-    <div class="reveal bg-brand text-white rounded-xl px-6 py-12 text-center">
-        <h2 class="text-3xl font-bold">Ready to take control of your shop?</h2>
-        <p class="mt-3 text-gray-200">Join small shop owners who are keeping their stock safe.</p>
-        <a href="{%url 'register'%}" class="inline-block mt-6 bg-amber text-brand-dark font-semibold px-8 rounded hover:bg-amber-dark hover:text-white transition">
-            Get Started 
-        </a>
+
+<!-- ================= CALL TO ACTION ================= -->
+
+<section class="px-5 lg:px-8 pb-20">
+
+    <div class="reveal relative overflow-hidden max-w-7xl mx-auto rounded-2xl bg-[#0A4F4F] px-6 py-16 md:py-20 text-center">
+
+        <!-- Decorative shapes -->
+        <div class="absolute -top-24 -right-20 w-72 h-72 rounded-full border-[35px] border-white/5"></div>
+        <div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full border-[35px] border-white/5"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto">
+
+            <span class="text-[#F5BB42] uppercase tracking-[0.2em] text-xs font-bold">
+                Take the next step
+            </span>
+
+            <h2 class="mt-4 text-3xl md:text-5xl font-bold text-white leading-tight">
+                Ready to take control of your shop?
+            </h2>
+
+            <p class="mt-5 text-gray-200 text-base md:text-lg leading-8">
+                Spend less time worrying about your stock and more time growing your business.
+                Start managing your shop with Stock Hifadhi.
+            </p>
+
+            <a
+                href="{% url 'register' %}"
+                class="inline-flex items-center justify-center gap-2 mt-9 bg-[#E8A317] text-[#073F40] font-bold px-9 py-4 rounded-lg shadow-lg hover:bg-[#F5BB42] hover:-translate-y-1 transition duration-300">
+                Create your free account
+                <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+
     </div>
+
 </section>
 
-{%endblock%}
+{% endblock %}
