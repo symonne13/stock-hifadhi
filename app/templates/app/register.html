@@ -6,254 +6,179 @@
 
 {% block content %}
 
-<section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+<section class="max-w-xl mx-auto px-4 sm:px-6 py-12 md:py-16">
 
-    <div class="grid md:grid-cols-2 bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-7 sm:p-10">
 
-        <!-- LEFT: BRAND PANEL -->
-        <div class="hidden md:flex flex-col justify-center bg-[#0F6B6B] text-white p-10 lg:p-14 relative overflow-hidden">
+        <!-- Logo and heading -->
+        <div class="text-center mb-8">
 
-            <!-- Decorative circles -->
-            <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/5"></div>
-            <div class="absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-white/5"></div>
+            <img
+                src="{% static 'images/logo1.svg' %}"
+                alt="Stock Hifadhi logo"
+                class="h-16 w-16 object-contain mx-auto mb-4"
+            >
 
-            <div class="relative z-10">
+            <p class="text-xs uppercase tracking-[0.18em] text-[#C08512] font-bold mb-2">
+                Get started
+            </p>
 
-                <img
-                    src="{% static 'images/logo1.svg' %}"
-                    alt="Stock Hifadhi logo"
-                    class="h-16 w-16 mb-8 object-contain"
-                >
+            <h1 class="text-3xl font-bold text-[#0A4F4F]">
+                Create your account
+            </h1>
 
-                <p class="text-[#F5BB42] uppercase tracking-[0.2em] text-xs font-bold mb-4">
-                    Welcome to Stock Hifadhi
-                </p>
+            <p class="mt-2 text-sm text-gray-500">
+                Join Stock Hifadhi and take control of your business.
+            </p>
 
-                <h2 class="text-3xl lg:text-4xl font-bold leading-tight">
-                    Start keeping your stock safe.
-                </h2>
-
-                <p class="mt-5 text-white/80 leading-7">
-                    Take control of your business with a simpler way to manage inventory,
-                    monitor sales and understand your profits.
-                </p>
-
-                <ul class="mt-9 space-y-5">
-
-                    <li class="flex items-center gap-3">
-                        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-[#E8A317] text-[#073F40] font-bold">✓</span>
-                        <span>Track every item in your shop</span>
-                    </li>
-
-                    <li class="flex items-center gap-3">
-                        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-[#E8A317] text-[#073F40] font-bold">✓</span>
-                        <span>Know your profit each day</span>
-                    </li>
-
-                    <li class="flex items-center gap-3">
-                        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-[#E8A317] text-[#073F40] font-bold">✓</span>
-                        <span>Keep a clear credit book</span>
-                    </li>
-
-                </ul>
-
-                <div class="mt-12 border-t border-white/20 pt-6">
-                    <p class="text-sm text-white/70 italic">
-                        Track. Manage. Grow.
-                    </p>
-                </div>
-
-            </div>
         </div>
 
-        <!-- RIGHT: REGISTRATION FORM -->
-        <div class="p-7 sm:p-9 lg:p-12">
+        <!-- Registration form -->
+        <form method="post" action="" class="space-y-5" id="register-form">
 
-            <!-- Mobile logo -->
-            <div class="md:hidden flex items-center gap-3 mb-8">
-                <img
-                    src="{% static 'images/logo1.svg' %}"
-                    alt="Stock Hifadhi logo"
-                    class="h-12 w-12 object-contain"
+            {% csrf_token %}
+
+            <div>
+                <label for="full_name" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Full name
+                </label>
+
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    required
+                    autocomplete="name"
+                    placeholder="e.g. Ruth Simon"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
                 >
-                <div>
-                    <p class="font-bold text-[#0A4F4F] text-lg">Stock Hifadhi</p>
-                    <p class="text-xs text-gray-500">Track. Manage. Grow.</p>
-                </div>
             </div>
 
-            <div class="mb-8">
-                <p class="text-xs uppercase tracking-[0.18em] text-[#C08512] font-bold mb-2">
-                    Get started
-                </p>
+            <div>
+                <label for="shop_name" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Shop name
+                </label>
 
-                <h1 class="text-3xl font-bold text-[#0A4F4F]">
-                    Create your account
-                </h1>
-
-                <p class="mt-2 text-sm text-gray-500">
-                    Join Stock Hifadhi and take control of your business.
-                </p>
+                <input
+                    type="text"
+                    id="shop_name"
+                    name="shop_name"
+                    required
+                    placeholder="e.g. Ruth's General Store"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
+                >
             </div>
 
-            <form method="post" action="" class="space-y-5" id="register-form">
-                {% csrf_token %}
+            <div class="grid sm:grid-cols-2 gap-4">
 
-                <!-- Full name -->
                 <div>
-                    <label for="full_name" class="block text-sm font-semibold text-gray-700 mb-2">
-                        Full name
+                    <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Email address
                     </label>
 
                     <input
-                        type="text"
-                        id="full_name"
-                        name="full_name"
+                        type="email"
+                        id="email"
+                        name="email"
                         required
-                        autocomplete="name"
-                        placeholder="e.g. Ruth Simon"
+                        autocomplete="email"
+                        placeholder="you@example.com"
                         class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
                     >
                 </div>
 
-                <!-- Shop name -->
                 <div>
-                    <label for="shop_name" class="block text-sm font-semibold text-gray-700 mb-2">
-                        Shop name
+                    <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Phone number
                     </label>
 
                     <input
-                        type="text"
-                        id="shop_name"
-                        name="shop_name"
+                        type="tel"
+                        id="phone"
+                        name="phone"
                         required
-                        placeholder="e.g. Ruth's General Store"
+                        autocomplete="tel"
+                        placeholder="07XX XXX XXX"
                         class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
                     >
                 </div>
 
-                <!-- Email and phone -->
-                <div class="grid sm:grid-cols-2 gap-4">
+            </div>
 
-                    <div>
-                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
-                            Email address
-                        </label>
+            <div>
+                <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Password
+                </label>
 
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            required
-                            autocomplete="email"
-                            placeholder="you@example.com"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
-                        >
-                    </div>
+                <div class="relative">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                        minlength="8"
+                        autocomplete="new-password"
+                        placeholder="At least 8 characters"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 pr-16 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
+                    >
 
-                    <div>
-                        <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">
-                            Phone number
-                        </label>
+                    <button
+                        type="button"
+                        data-toggle="password"
+                        class="absolute inset-y-0 right-0 px-4 text-sm font-bold text-[#0F6B6B] hover:text-[#C08512]"
+                    >
+                        Show
+                    </button>
+                </div>
+            </div>
 
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            required
-                            autocomplete="tel"
-                            placeholder="07XX XXX XXX"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
-                        >
-                    </div>
+            <div>
+                <label for="confirm_password" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Confirm password
+                </label>
 
+                <div class="relative">
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        required
+                        minlength="8"
+                        autocomplete="new-password"
+                        placeholder="Enter your password again"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 pr-16 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
+                    >
+
+                    <button
+                        type="button"
+                        data-toggle="confirm_password"
+                        class="absolute inset-y-0 right-0 px-4 text-sm font-bold text-[#0F6B6B] hover:text-[#C08512]"
+                    >
+                        Show
+                    </button>
                 </div>
 
-                <!-- Password -->
-                <div>
-                    <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
-                        Password
-                    </label>
+                <p id="password-error" class="hidden text-red-600 text-xs mt-2">
+                    Your passwords do not match.
+                </p>
+            </div>
 
-                    <div class="relative">
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            required
-                            minlength="8"
-                            autocomplete="new-password"
-                            placeholder="At least 8 characters"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 pr-16 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
-                        >
+            <button
+                type="submit"
+                class="w-full bg-[#E8A317] text-[#073F40] font-bold py-3.5 rounded-lg hover:bg-[#C08512] hover:text-white shadow-md hover:shadow-lg transition duration-300"
+            >
+                Create my account →
+            </button>
 
-                        <button
-                            type="button"
-                            data-toggle="password"
-                            class="absolute inset-y-0 right-0 px-4 text-sm font-bold text-[#0F6B6B] hover:text-[#C08512] transition"
-                            aria-label="Show password"
-                        >
-                            Show
-                        </button>
-                    </div>
-                </div>
+        </form>
 
-                <!-- Confirm password -->
-                <div>
-                    <label for="confirm_password" class="block text-sm font-semibold text-gray-700 mb-2">
-                        Confirm password
-                    </label>
+        <p class="mt-7 text-sm text-center text-gray-600">
+            Already have an account?
+            <a href="{% url 'login' %}" class="text-[#0F6B6B] font-bold hover:text-[#C08512] hover:underline">
+                Log in
+            </a>
+        </p>
 
-                    <div class="relative">
-                        <input
-                            type="password"
-                            id="confirm_password"
-                            name="confirm_password"
-                            required
-                            minlength="8"
-                            autocomplete="new-password"
-                            placeholder="Enter your password again"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 pr-16 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
-                        >
-
-                        <button
-                            type="button"
-                            data-toggle="confirm_password"
-                            class="absolute inset-y-0 right-0 px-4 text-sm font-bold text-[#0F6B6B] hover:text-[#C08512] transition"
-                            aria-label="Show confirmation password"
-                        >
-                            Show
-                        </button>
-                    </div>
-
-                    <p id="password-error" class="hidden text-red-600 text-xs mt-2">
-                        Your passwords do not match.
-                    </p>
-                </div>
-
-                <!-- Submit -->
-                <button
-                    type="submit"
-                    class="w-full bg-[#E8A317] text-[#073F40] font-bold py-3.5 rounded-lg hover:bg-[#C08512] hover:text-white shadow-md hover:shadow-lg transition duration-300"
-                >
-                    Create my account →
-                </button>
-
-            </form>
-
-            <!-- Login link -->
-            <p class="mt-7 text-sm text-center text-gray-600">
-                Already have an account?
-                <a href="{% url 'login' %}" class="text-[#0F6B6B] font-bold hover:text-[#C08512] hover:underline">
-                    Log in
-                </a>
-            </p>
-
-            <p class="mt-6 text-xs text-center text-gray-400">
-                Your business journey starts here.
-            </p>
-
-        </div>
     </div>
 
 </section>
@@ -262,66 +187,36 @@
 
 {% block extra_js %}
 <script>
-    // Show and hide passwords
     document.querySelectorAll('[data-toggle]').forEach((button) => {
-
         button.addEventListener('click', () => {
-
             const input = document.getElementById(button.dataset.toggle);
-
             if (!input) return;
 
             const isPassword = input.type === 'password';
-
             input.type = isPassword ? 'text' : 'password';
             button.textContent = isPassword ? 'Hide' : 'Show';
-
-            button.setAttribute(
-                'aria-label',
-                isPassword ? 'Hide password' : 'Show password'
-            );
-
         });
-
     });
 
-    // Check that passwords match
     const registerForm = document.getElementById('register-form');
     const passwordInput = document.getElementById('password');
     const confirmPasswordInput = document.getElementById('confirm_password');
     const passwordError = document.getElementById('password-error');
 
-    if (registerForm) {
+    registerForm.addEventListener('submit', function(event) {
+        if (passwordInput.value !== confirmPasswordInput.value) {
+            event.preventDefault();
+            passwordError.classList.remove('hidden');
+            confirmPasswordInput.classList.add('border-red-500');
+            confirmPasswordInput.focus();
+        }
+    });
 
-        registerForm.addEventListener('submit', function(event) {
-
-            if (passwordInput.value !== confirmPasswordInput.value) {
-
-                event.preventDefault();
-
-                passwordError.classList.remove('hidden');
-                confirmPasswordInput.classList.add('border-red-500');
-
-                confirmPasswordInput.focus();
-
-            } else {
-
-                passwordError.classList.add('hidden');
-                confirmPasswordInput.classList.remove('border-red-500');
-
-            }
-
-        });
-
-        confirmPasswordInput.addEventListener('input', function() {
-
-            if (passwordInput.value === confirmPasswordInput.value) {
-                passwordError.classList.add('hidden');
-                confirmPasswordInput.classList.remove('border-red-500');
-            }
-
-        });
-
-    }
+    confirmPasswordInput.addEventListener('input', function() {
+        if (passwordInput.value === confirmPasswordInput.value) {
+            passwordError.classList.add('hidden');
+            confirmPasswordInput.classList.remove('border-red-500');
+        }
+    });
 </script>
 {% endblock %}
