@@ -1,92 +1,327 @@
-{%extends 'app/base.html'%}
-{%load static %}
 
-{%block title%}Create your account|Stock Hifadhi{%endblock%}
+{% extends 'app/base.html' %}
+{% load static %}
 
-{%block content%}
+{% block title %}Create Your Account | Stock Hifadhi{% endblock %}
 
-<section class="max-w-5xl mx-auto px-4 py-12">
-    <div class="grid md:grid-cols-2 bg-white rounded-xl shadow-lg overflow-hidden">
-        <!--left:brand panel-->
-        <div class="hidden md:flex flex-col justify-center bg-brand text-white p-10">
-             <img src="{% static 'images/logo.svg'%}" alt="" class="h-14 w-14 mb-6">
-             <h2 class="text-3xl font-bold">Start keeping your stock safe</h2>
-             <ul class="mt-6 space-y-3 text-gray-100">
-                <li class="flex gap-2"><span class="text-amber">.</span>Track every item in your shop</li>
-                <li class="flex gap-2"><span class="text-amber">.</span>Know your profit each day</li>
-                <li class="flex gap-2"><span class="text-amber">.</span>Keep a clear credit book</li>
-             </ul>
+{% block content %}
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+
+    <div class="grid md:grid-cols-2 bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+
+        <!-- LEFT: BRAND PANEL -->
+        <div class="hidden md:flex flex-col justify-center bg-[#0F6B6B] text-white p-10 lg:p-14 relative overflow-hidden">
+
+            <!-- Decorative circles -->
+            <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/5"></div>
+            <div class="absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-white/5"></div>
+
+            <div class="relative z-10">
+
+                <img
+                    src="{% static 'images/logo1.svg' %}"
+                    alt="Stock Hifadhi logo"
+                    class="h-16 w-16 mb-8 object-contain"
+                >
+
+                <p class="text-[#F5BB42] uppercase tracking-[0.2em] text-xs font-bold mb-4">
+                    Welcome to Stock Hifadhi
+                </p>
+
+                <h2 class="text-3xl lg:text-4xl font-bold leading-tight">
+                    Start keeping your stock safe.
+                </h2>
+
+                <p class="mt-5 text-white/80 leading-7">
+                    Take control of your business with a simpler way to manage inventory,
+                    monitor sales and understand your profits.
+                </p>
+
+                <ul class="mt-9 space-y-5">
+
+                    <li class="flex items-center gap-3">
+                        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-[#E8A317] text-[#073F40] font-bold">✓</span>
+                        <span>Track every item in your shop</span>
+                    </li>
+
+                    <li class="flex items-center gap-3">
+                        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-[#E8A317] text-[#073F40] font-bold">✓</span>
+                        <span>Know your profit each day</span>
+                    </li>
+
+                    <li class="flex items-center gap-3">
+                        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-[#E8A317] text-[#073F40] font-bold">✓</span>
+                        <span>Keep a clear credit book</span>
+                    </li>
+
+                </ul>
+
+                <div class="mt-12 border-t border-white/20 pt-6">
+                    <p class="text-sm text-white/70 italic">
+                        Track. Manage. Grow.
+                    </p>
+                </div>
+
+            </div>
         </div>
-        <!--right:form-->
-        <div class="p-8 md:p-10">
-             <h1 class="text-2xl font-bold text-brand">Create your account</h1>
-             <p class="mt-1 text-sm text-gray-600">It takes less than a minute.</p>
-             <form method="post" action="" class="mt-6 space-y-4">
-                {%csrf_token%}
+
+        <!-- RIGHT: REGISTRATION FORM -->
+        <div class="p-7 sm:p-9 lg:p-12">
+
+            <!-- Mobile logo -->
+            <div class="md:hidden flex items-center gap-3 mb-8">
+                <img
+                    src="{% static 'images/logo1.svg' %}"
+                    alt="Stock Hifadhi logo"
+                    class="h-12 w-12 object-contain"
+                >
                 <div>
-                     <label for="username" class="block text-sm font-semibold mb-1">Phone number or email</label>
-                     <input type="text" id="full_name" name="full_name" required placeholder="e.g. Ruth Simon"
-                         class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
+                    <p class="font-bold text-[#0A4F4F] text-lg">Stock Hifadhi</p>
+                    <p class="text-xs text-gray-500">Track. Manage. Grow.</p>
                 </div>
+            </div>
+
+            <div class="mb-8">
+                <p class="text-xs uppercase tracking-[0.18em] text-[#C08512] font-bold mb-2">
+                    Get started
+                </p>
+
+                <h1 class="text-3xl font-bold text-[#0A4F4F]">
+                    Create your account
+                </h1>
+
+                <p class="mt-2 text-sm text-gray-500">
+                    Join Stock Hifadhi and take control of your business.
+                </p>
+            </div>
+
+            <form method="post" action="" class="space-y-5" id="register-form">
+                {% csrf_token %}
+
+                <!-- Full name -->
                 <div>
-                     <label for="shopname" class="block text-sm font-semibold m-1">Shop name</label>
-                     <input type="text" id="shop_name" name="shop_name" required placeholder="e.g. Ruth's General Store"
-                         class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
+                    <label for="full_name" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Full name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        required
+                        autocomplete="name"
+                        placeholder="e.g. Ruth Simon"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
+                    >
                 </div>
+
+                <!-- Shop name -->
+                <div>
+                    <label for="shop_name" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Shop name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="shop_name"
+                        name="shop_name"
+                        required
+                        placeholder="e.g. Ruth's General Store"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
+                    >
+                </div>
+
+                <!-- Email and phone -->
                 <div class="grid sm:grid-cols-2 gap-4">
+
                     <div>
-                         <label for="email" class="block text-sm font-semibold mb-1">Email</label>
-                         <input type="text" id="email" name="email" requred placeholder="e.g. you@example.com"
-                             class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
+                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Email address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            autocomplete="email"
+                            placeholder="you@example.com"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
+                        >
                     </div>
+
                     <div>
-                         <label for="phone" class="block text-sm font-semibold mb-1">Phone</label>
-                         <input type="text" id="phone" name="phone" required placeholder="07XX XXX XXX"
-                             class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand">
+                        <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Phone number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            required
+                            autocomplete="tel"
+                            placeholder="07XX XXX XXX"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
+                        >
+                    </div>
+
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Password
+                    </label>
+
+                    <div class="relative">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            minlength="8"
+                            autocomplete="new-password"
+                            placeholder="At least 8 characters"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 pr-16 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
+                        >
+
+                        <button
+                            type="button"
+                            data-toggle="password"
+                            class="absolute inset-y-0 right-0 px-4 text-sm font-bold text-[#0F6B6B] hover:text-[#C08512] transition"
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
                     </div>
                 </div>
+
+                <!-- Confirm password -->
                 <div>
-                     <label for="password" class="block text-sm font-semibold mb-1">Password</label>
-                     <div class="relative">
-                         <input type="password" id="password" name="password" required minlength="8" placeholder="Atleast 8 characters"
-                             class="w-full border border-gray-300 rounded px-3 py-2 pr-16 focus:ring-2 focus focus:ring-brand">
-                         <button type="button" data-toggle="password"
-                              class="absolute inset-y-0 right-0 px-3 text-brand font-semibold">Show</button>
-                     </div>
+                    <label for="confirm_password" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Confirm password
+                    </label>
+
+                    <div class="relative">
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            required
+                            minlength="8"
+                            autocomplete="new-password"
+                            placeholder="Enter your password again"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 pr-16 text-sm focus:outline-none focus:border-[#0F6B6B] focus:ring-2 focus:ring-[#0F6B6B]/20 transition"
+                        >
+
+                        <button
+                            type="button"
+                            data-toggle="confirm_password"
+                            class="absolute inset-y-0 right-0 px-4 text-sm font-bold text-[#0F6B6B] hover:text-[#C08512] transition"
+                            aria-label="Show confirmation password"
+                        >
+                            Show
+                        </button>
+                    </div>
+
+                    <p id="password-error" class="hidden text-red-600 text-xs mt-2">
+                        Your passwords do not match.
+                    </p>
                 </div>
-                <div>
-                     <label for="confirm password" class="block text-sm font-semibold mb-1">Confirm password</label>
-                     <div class="relative">
-                         <input type="password" id="confirm_password" name="confirm_password" required minlegnth="8" placeholder="Type it again"
-                             class="w-full border border-gray-300 rounded px-3 py-2 pr-16 focus: outline-none focus:ring-2 focus:ring-brand">
-                         <button type="button" data-toggle="confirm_password"
-                             class="absolute inset-y-0 right-0 px-3 text-sm text-brand font-semibold">Show</button>   
-                     </div>
-                 </div>
-                 <button type="submit"
-                     class="w-full bg-amber text-brand-dark font-semibold py-2.5 rounded-full hover:bg-amber-dark hover:text-white transition">
-                     Create account</button>
-             </form>
-             <p class"mt-5 text-sm text-center">
+
+                <!-- Submit -->
+                <button
+                    type="submit"
+                    class="w-full bg-[#E8A317] text-[#073F40] font-bold py-3.5 rounded-lg hover:bg-[#C08512] hover:text-white shadow-md hover:shadow-lg transition duration-300"
+                >
+                    Create my account →
+                </button>
+
+            </form>
+
+            <!-- Login link -->
+            <p class="mt-7 text-sm text-center text-gray-600">
                 Already have an account?
-                <a href="{% url 'login'%}" class="text-brand font-semibold hover:underline">Log in</a>
-             </p>
+                <a href="{% url 'login' %}" class="text-[#0F6B6B] font-bold hover:text-[#C08512] hover:underline">
+                    Log in
+                </a>
+            </p>
+
+            <p class="mt-6 text-xs text-center text-gray-400">
+                Your business journey starts here.
+            </p>
+
         </div>
     </div>
+
 </section>
 
-{%endblock%}
+{% endblock %}
 
-{%block extra_js%}
+{% block extra_js %}
 <script>
-     document.querySelectorAll('[data-toggle]').forEach((btn)=>{
-          btn.addEventListener('click', () =>{
-             const input=document.getElementById(btn.dataset.toggle);
-             const showing=input.type==='text';
-             input.type=showing? 'password': 'text';
-             btn.textContent=showing? 'show' :'Hide';
-        });
-     });
-</script>
+    // Show and hide passwords
+    document.querySelectorAll('[data-toggle]').forEach((button) => {
 
-{%endblock%}
+        button.addEventListener('click', () => {
+
+            const input = document.getElementById(button.dataset.toggle);
+
+            if (!input) return;
+
+            const isPassword = input.type === 'password';
+
+            input.type = isPassword ? 'text' : 'password';
+            button.textContent = isPassword ? 'Hide' : 'Show';
+
+            button.setAttribute(
+                'aria-label',
+                isPassword ? 'Hide password' : 'Show password'
+            );
+
+        });
+
+    });
+
+    // Check that passwords match
+    const registerForm = document.getElementById('register-form');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirm_password');
+    const passwordError = document.getElementById('password-error');
+
+    if (registerForm) {
+
+        registerForm.addEventListener('submit', function(event) {
+
+            if (passwordInput.value !== confirmPasswordInput.value) {
+
+                event.preventDefault();
+
+                passwordError.classList.remove('hidden');
+                confirmPasswordInput.classList.add('border-red-500');
+
+                confirmPasswordInput.focus();
+
+            } else {
+
+                passwordError.classList.add('hidden');
+                confirmPasswordInput.classList.remove('border-red-500');
+
+            }
+
+        });
+
+        confirmPasswordInput.addEventListener('input', function() {
+
+            if (passwordInput.value === confirmPasswordInput.value) {
+                passwordError.classList.add('hidden');
+                confirmPasswordInput.classList.remove('border-red-500');
+            }
+
+        });
+
+    }
+</script>
+{% endblock %}
