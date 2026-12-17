@@ -5,18 +5,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#FAF7F0">
+    <meta name="theme-color" content="#8DBDB7">
     <meta name="description" content="Stock Hifadhi helps small businesses manage inventory, track sales and understand profits.">
 
     <title>{% block title %}Stock Hifadhi | Keep your stock safe. Know your profit.{% endblock %}</title>
 
-    <!-- Website logo -->
     <link rel="icon" type="image/svg+xml" href="{% static 'images/logo1.svg' %}">
 
-    <!-- Load Tailwind CSS -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Stock Hifadhi original brand colours -->
+    <!-- Stock Hifadhi Theme -->
     <script>
         tailwind.config = {
             theme: {
@@ -27,6 +26,8 @@
                             dark: '#0A4F4F',
                             darker: '#073F40',
                             light: '#E6F2F0',
+                            navbar: '#8DBDB7',
+                            mobile: '#78ADA7',
                         },
                         amber: {
                             DEFAULT: '#E8A317',
@@ -37,8 +38,8 @@
                         ink: '#1F2937',
                     },
                     fontFamily: {
-                        sans: ['"Times New Roman"', 'Times', 'serif'],
-                        serif: ['"Times New Roman"', 'Times', 'serif'],
+                        sans: ['"Times New Roman"', 'serif'],
+                        serif: ['"Times New Roman"', 'serif'],
                     },
                 },
             },
@@ -52,7 +53,7 @@
         }
 
         body {
-            font-family: "Times New Roman", Times, serif;
+            font-family: "Times New Roman", serif;
         }
 
         /* Reveal animations */
@@ -123,131 +124,140 @@
 
 <body class="min-h-screen flex flex-col bg-cream text-ink">
 
-  
-<!-- ================= NAVBAR ================= -->
+    <!-- ================= NAVBAR ================= -->
 
-<header class="sticky top-0 z-50 bg-[#D0E6E2] text-[#0A4F4F] border-b-2 border-amber shadow-md">
+    <header class="sticky top-0 z-50 bg-[#8DBDB7] text-[#073F40] border-b-2 border-amber shadow-md">
 
-    <nav class="max-w-7xl mx-auto px-5 lg:px-8 min-h-20 flex items-center justify-between">
+        <nav class="max-w-7xl mx-auto px-5 lg:px-8 min-h-20 flex items-center justify-between">
 
-        <!-- Brand -->
-        <a href="{% url 'home' %}" class="flex items-center gap-3">
+            <!-- Brand -->
+            <a href="{% url 'home' %}" class="flex items-center gap-3">
 
-            <img
-                src="{% static 'images/logo1.svg' %}"
-                alt="Stock Hifadhi logo"
-                class="w-12 h-12 object-contain"
+                <img
+                    src="{% static 'images/logo1.svg' %}"
+                    alt="Stock Hifadhi logo"
+                    class="w-12 h-12 object-contain"
+                >
+
+                <span class="flex flex-col">
+                    <span class="text-xl font-bold tracking-tight text-[#073F40]">
+                        Stock Hifadhi
+                    </span>
+
+                    <span class="text-[10px] tracking-[0.18em] font-semibold text-[#0A4F4F] uppercase">
+                        Track. Manage. Grow.
+                    </span>
+                </span>
+
+            </a>
+
+            <!-- Desktop navigation -->
+            <div class="hidden md:flex items-center gap-7 lg:gap-9">
+
+                <a href="{% url 'home' %}"
+                   class="nav-link text-sm font-bold text-[#073F40] hover:text-amber">
+                    Home
+                </a>
+
+                <a href="{% url 'home' %}#features"
+                   class="nav-link text-sm font-semibold text-[#073F40] hover:text-amber">
+                    Features
+                </a>
+
+                <a href="{% url 'home' %}#how-it-works"
+                   class="nav-link text-sm font-semibold text-[#073F40] hover:text-amber">
+                    How it works
+                </a>
+
+                <a href="{% url 'login' %}"
+                   class="nav-link text-sm font-bold text-[#073F40] hover:text-amber">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}"
+                   class="inline-flex items-center justify-center bg-amber text-[#073F40] px-6 py-3 rounded-lg text-sm font-bold shadow-md hover:bg-amber-light hover:-translate-y-0.5 transition duration-300">
+                    Get Started
+                    <span class="ml-2" aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+            <!-- Mobile menu button -->
+            <button
+                type="button"
+                id="mobile-menu-button"
+                class="md:hidden p-2 rounded-lg text-[#073F40] hover:bg-white/30 transition"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
             >
 
-            <span class="flex flex-col">
-                <span class="text-xl font-bold tracking-tight text-brand-darker">
-                    Stock Hifadhi
-                </span>
+                <svg
+                    id="menu-open-icon"
+                    class="w-7 h-7"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    stroke-width="2"
+                    aria-hidden="true"
+                >
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
 
-                <span class="text-[10px] tracking-[0.18em] font-semibold text-brand uppercase">
-                    Track. Manage. Grow.
-                </span>
-            </span>
+                <svg
+                    id="menu-close-icon"
+                    class="w-7 h-7 hidden"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    stroke-width="2"
+                    aria-hidden="true"
+                >
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M6 18L18 6M6 6l12 12"/>
+                </svg>
 
-        </a>
+            </button>
 
-        <!-- Desktop navigation -->
-        <div class="hidden md:flex items-center gap-7 lg:gap-9">
+        </nav>
 
-            <a href="{% url 'home' %}"
-               class="nav-link text-sm font-semibold text-brand">
-                Home
-            </a>
+        <!-- Mobile navigation -->
+        <div id="mobile-menu"
+             class="hidden md:hidden bg-[#78ADA7] border-t border-[#0A4F4F]/20 px-5 py-5">
 
-            <a href="{% url 'home' %}#features"
-               class="nav-link text-sm font-medium text-brand-darker hover:text-brand">
-                Features
-            </a>
+            <div class="flex flex-col gap-2">
 
-            <a href="{% url 'home' %}#how-it-works"
-               class="nav-link text-sm font-medium text-brand-darker hover:text-brand">
-                How it works
-            </a>
+                <a href="{% url 'home' %}"
+                   class="mobile-menu-link px-4 py-3 rounded-lg text-sm font-bold text-[#073F40] hover:bg-white/30 transition">
+                    Home
+                </a>
 
-            <a href="{% url 'login' %}"
-               class="nav-link text-sm font-semibold text-brand-darker hover:text-brand">
-                Login
-            </a>
+                <a href="{% url 'home' %}#features"
+                   class="mobile-menu-link px-4 py-3 rounded-lg text-sm font-semibold text-[#073F40] hover:bg-white/30 transition">
+                    Features
+                </a>
 
-            <a href="{% url 'register' %}"
-               class="inline-flex items-center justify-center bg-brand text-white px-6 py-3 rounded-lg text-sm font-bold shadow-sm hover:bg-brand-dark hover:-translate-y-0.5 transition duration-300">
-                Get Started
-                <span class="ml-2" aria-hidden="true">→</span>
-            </a>
+                <a href="{% url 'home' %}#how-it-works"
+                   class="mobile-menu-link px-4 py-3 rounded-lg text-sm font-semibold text-[#073F40] hover:bg-white/30 transition">
+                    How it works
+                </a>
 
-        </div>
+                <a href="{% url 'login' %}"
+                   class="mobile-menu-link px-4 py-3 rounded-lg text-sm font-bold text-[#073F40] hover:bg-white/30 transition">
+                    Login
+                </a>
 
-        <!-- Mobile menu button -->
-        <button
-            type="button"
-            id="mobile-menu-button"
-            class="md:hidden p-2 rounded-lg text-brand-darker hover:bg-white/70 transition"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-        >
+                <a href="{% url 'register' %}"
+                   class="mobile-menu-link mt-2 text-center bg-amber text-[#073F40] px-5 py-3 rounded-lg text-sm font-bold hover:bg-amber-light transition">
+                    Get Started →
+                </a>
 
-            <svg id="menu-open-icon" class="w-7 h-7"
-                 fill="none" stroke="currentColor"
-                 viewBox="0 0 24 24" stroke-width="2"
-                 aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-
-            <svg id="menu-close-icon" class="w-7 h-7 hidden"
-                 fill="none" stroke="currentColor"
-                 viewBox="0 0 24 24" stroke-width="2"
-                 aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M6 18L18 6M6 6l12 12"/>
-            </svg>
-
-        </button>
-
-    </nav>
-
-    <!-- Mobile navigation -->
-    <div id="mobile-menu" class="hidden md:hidden bg-brand-light border-t border-brand/20 px-5 py-5">
-
-        <div class="flex flex-col gap-2">
-
-            <a href="{% url 'home' %}"
-               class="mobile-menu-link px-4 py-3 rounded-lg text-sm font-semibold text-brand hover:bg-white transition">
-                Home
-            </a>
-
-            <a href="{% url 'home' %}#features"
-               class="mobile-menu-link px-4 py-3 rounded-lg text-sm font-medium text-brand-darker hover:bg-white transition">
-                Features
-            </a>
-
-            <a href="{% url 'home' %}#how-it-works"
-               class="mobile-menu-link px-4 py-3 rounded-lg text-sm font-medium text-brand-darker hover:bg-white transition">
-                How it works
-            </a>
-
-            <a href="{% url 'login' %}"
-               class="mobile-menu-link px-4 py-3 rounded-lg text-sm font-semibold text-brand-darker hover:bg-white transition">
-                Login
-            </a>
-
-            <a href="{% url 'register' %}"
-               class="mobile-menu-link mt-2 text-center bg-brand text-white px-5 py-3 rounded-lg text-sm font-bold hover:bg-brand-dark transition">
-                Get Started →
-            </a>
+            </div>
 
         </div>
 
-    </div>
-
-</header>
-
+    </header>
 
     <!-- ================= DJANGO MESSAGES ================= -->
 
@@ -284,117 +294,126 @@
         {% block content %}{% endblock %}
     </main>
 
+    <!-- ================= FOOTER ================= -->
 
-<!-- ================= FOOTER ================= -->
+    <footer class="bg-[#0A4F4F] text-white mt-auto border-t-4 border-amber">
 
-<footer class="bg-brand-dark text-white mt-auto border-t-4 border-amber">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 py-14">
 
-    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-14">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Brand information -->
+                <div>
 
-            <!-- Brand information -->
-            <div>
+                    <div class="flex items-center gap-3 mb-5">
 
-                <div class="flex items-center gap-3 mb-5">
+                        <img
+                            src="{% static 'images/logo1.svg' %}"
+                            alt="Stock Hifadhi logo"
+                            class="w-11 h-11 object-contain"
+                        >
 
-                    <img
-                        src="{% static 'images/logo1.svg' %}"
-                        alt="Stock Hifadhi logo"
-                        class="w-11 h-11 object-contain"
-                    >
+                        <span class="text-xl font-bold text-white">
+                            Stock Hifadhi
+                        </span>
 
-                    <span class="text-xl font-bold text-white">
-                        Stock Hifadhi
-                    </span>
+                    </div>
 
-                </div>
-
-                <p class="text-sm leading-7 text-white/80 max-w-sm">
-                    Keep your stock safe. Know your profit.
-                    A simpler way to manage your business inventory.
-                </p>
-
-                <p class="text-amber text-xs font-bold tracking-widest mt-5">
-                    TRACK. MANAGE. GROW.
-                </p>
-
-            </div>
-
-            <!-- Quick links -->
-            <div>
-
-                <h3 class="text-amber font-bold mb-5">
-                    Quick Links
-                </h3>
-
-                <div class="flex flex-col gap-3 text-sm text-white/80">
-
-                    <a href="{% url 'home' %}" class="hover:text-amber transition">
-                        Home
-                    </a>
-
-                    <a href="{% url 'home' %}#features" class="hover:text-amber transition">
-                        Features
-                    </a>
-
-                    <a href="{% url 'home' %}#how-it-works" class="hover:text-amber transition">
-                        How it works
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- Contact information -->
-            <div>
-
-                <h3 class="text-amber font-bold mb-5">
-                    Contact
-                </h3>
-
-                <div class="flex flex-col gap-4 text-sm text-white/80">
-
-                    <p class="flex items-center gap-3">
-                        <span class="text-amber">●</span>
-                        Kericho, Kenya
+                    <p class="text-sm leading-7 text-gray-200 max-w-sm">
+                        Keep your stock safe. Know your profit.
+                        A simpler way to manage your business inventory.
                     </p>
 
-                    <a href="mailto:stockhifadhi@gmail.com"
-                       class="flex items-center gap-3 hover:text-amber transition">
-                        <span class="text-amber">✉</span>
-                        stockhifadhi@gmail.com
-                    </a>
-
-                    <p class="flex items-center gap-3">
-                        <span class="text-amber">☎</span>
-                        +254 25 560 621
+                    <p class="text-amber text-xs font-bold tracking-widest mt-5">
+                        TRACK. MANAGE. GROW.
                     </p>
 
                 </div>
+
+                <!-- Quick links -->
+                <div>
+
+                    <h3 class="text-white font-bold mb-5">
+                        Quick Links
+                    </h3>
+
+                    <div class="flex flex-col gap-3 text-sm text-gray-200">
+
+                        <a href="{% url 'home' %}" class="hover:text-amber transition">
+                            Home
+                        </a>
+
+                        <a href="{% url 'home' %}#features" class="hover:text-amber transition">
+                            Features
+                        </a>
+
+                        <a href="{% url 'home' %}#how-it-works" class="hover:text-amber transition">
+                            How it works
+                        </a>
+
+                        <a href="{% url 'login' %}" class="hover:text-amber transition">
+                            Login
+                        </a>
+
+                        <a href="{% url 'register' %}" class="hover:text-amber transition">
+                            Create an account
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Contact information -->
+                <div>
+
+                    <h3 class="text-white font-bold mb-5">
+                        Contact
+                    </h3>
+
+                    <div class="flex flex-col gap-4 text-sm text-gray-200">
+
+                        <p class="flex items-center gap-3">
+                            <span class="text-amber">●</span>
+                            Kericho, Kenya
+                        </p>
+
+                        <a href="mailto:stockhifadhi@gmail.com"
+                           class="flex items-center gap-3 hover:text-amber transition">
+                            <span class="text-amber">✉</span>
+                            stockhifadhi@gmail.com
+                        </a>
+
+                        <p class="flex items-center gap-3">
+                            <span class="text-amber">☎</span>
+                            +254 25 560 621
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-white/20 mt-12 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-gray-300">
+
+                <p>
+                    &copy; {% now "Y" %} Stock Hifadhi. All rights reserved.
+                </p>
+
+                <p>
+                    Built by Ruth Simon
+                </p>
 
             </div>
 
         </div>
 
-        <!-- Copyright -->
-        <div class="border-t border-white/20 mt-12 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/70">
-
-            <p>
-                &copy; {% now "Y" %} Stock Hifadhi. All rights reserved.
-            </p>
-
-
-        </div>
-
-    </div>
-
-</footer>
+    </footer>
 
     <!-- ================= JAVASCRIPT ================= -->
 
     <script>
-
         // Mobile navigation
         const menuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -474,7 +493,6 @@
             });
 
         }
-
     </script>
 
     {% block extra_js %}{% endblock %}
